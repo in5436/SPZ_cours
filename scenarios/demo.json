@@ -1,0 +1,31 @@
+{
+  "system": {
+    "initial_head": 3800
+  },
+  "processes": [
+    [
+      {"kind": "read", "sector": 1900002, "offset": 0, "length": 4},
+      {"kind": "write", "sector": 3999500, "offset": 3, "length": 3, "data": "414243"},
+      {"kind": "read", "sector": 3999500, "offset": 1, "length": 6},
+      {"kind": "read", "sector": 950000, "offset": 0, "length": 2}
+    ],
+    [
+      {"kind": "read", "sector": 4900000, "offset": 0, "length": 2},
+      {"kind": "read", "sector": 1900002, "offset": 0, "length": 2},
+      {"kind": "write", "sector": 250000, "offset": 0, "length": 2, "data": "5a39"},
+      {"kind": "read", "sector": 250000, "offset": 0, "length": 4}
+    ],
+    [
+      {"kind": "read", "sector": 5000, "offset": 1, "length": 3},
+      {"kind": "read", "sector": 4900000, "offset": 0, "length": 2},
+      {"kind": "read", "sector": 1200000, "offset": 0, "length": 1},
+      {"kind": "read", "sector": 1900002, "offset": 0, "length": 4}
+    ],
+    [
+      {"kind": "read", "sector": 1900002, "offset": 4, "length": 3},
+      {"kind": "read", "sector": 2250000, "offset": 0, "length": 2},
+      {"kind": "read", "sector": 4999990, "offset": 0, "length": 2},
+      {"kind": "read", "sector": 3000000, "offset": 0, "length": 2}
+    ]
+  ]
+}
