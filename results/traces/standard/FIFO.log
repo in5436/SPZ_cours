@@ -1,0 +1,226 @@
+0.000000 ms | start          | algorithm="FIFO" processes=4
+0.000000 ms | dispatch       | pid=0 phase="next" quantum_left=20000000
+0.000000 ms | syscall_start  | pid=0 operation=0 kind="read" sector=1900002 offset=0 length=4
+0.000000 ms | cpu            | pid=0 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=20000000
+0.150000 ms | cache          | pid=0 operation=0 sector=1900002 action="read" slot=0
+0.150000 ms | enqueue        | request=0 kind="read" sector=1900002 slot=0 queued=1
+0.150000 ms | block          | pid=0 reason="io" sector=1900002
+0.150000 ms | dma_start      | request=0 kind="read" sector=1900002 slot=0 head_from=3800 head_to=3800 route="direct" seek_ns=0 duration_ns=4016000 finish_ns=4166000
+0.150000 ms | dispatch       | pid=1 phase="next" quantum_left=20000000
+0.150000 ms | syscall_start  | pid=1 operation=0 kind="read" sector=4900000 offset=0 length=2
+0.150000 ms | cpu            | pid=1 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=20000000
+0.300000 ms | cache          | pid=1 operation=0 sector=4900000 action="read" slot=1
+0.300000 ms | enqueue        | request=1 kind="read" sector=4900000 slot=1 queued=1
+0.300000 ms | block          | pid=1 reason="io" sector=4900000
+0.300000 ms | dispatch       | pid=2 phase="next" quantum_left=20000000
+0.300000 ms | syscall_start  | pid=2 operation=0 kind="read" sector=5000 offset=1 length=3
+0.300000 ms | cpu            | pid=2 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=20000000
+0.450000 ms | cache          | pid=2 operation=0 sector=5000 action="read" slot=2
+0.450000 ms | enqueue        | request=2 kind="read" sector=5000 slot=2 queued=2
+0.450000 ms | block          | pid=2 reason="io" sector=5000
+0.450000 ms | dispatch       | pid=3 phase="next" quantum_left=20000000
+0.450000 ms | syscall_start  | pid=3 operation=0 kind="read" sector=1900002 offset=4 length=3
+0.450000 ms | cpu            | pid=3 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=20000000
+0.600000 ms | cache          | pid=3 operation=0 sector=1900002 action="pending" slot=0
+0.600000 ms | block          | pid=3 reason="io" sector=1900002
+0.600000 ms | idle           | duration_ns=3566000
+4.166000 ms | dma_end        | request=0 kind="read" sector=1900002
+4.166000 ms | irq_start      | request=0 pid=null phase=null remaining_ns=null quantum_left=null
+4.216000 ms | wake           | pid=0 reason="io"
+4.216000 ms | wake           | pid=3 reason="io"
+4.216000 ms | irq_end        | request=0 pid=null quantum_left=null
+4.216000 ms | dma_start      | request=1 kind="read" sector=4900000 slot=1 head_from=3800 head_to=9800 route="last_edge" seek_ns=109500000 duration_ns=113516000 finish_ns=117732000
+4.216000 ms | dispatch       | pid=0 phase="access" quantum_left=20000000
+4.216000 ms | cache          | pid=0 operation=0 sector=1900002 action="ready" slot=0
+4.216000 ms | access         | pid=0 operation=0 kind="read" sector=1900002 offset=0 data="00000000" segments=[[1900002],[],[]] frequencies={"1900002":1}
+4.216000 ms | syscall_end    | pid=0 operation=0 latency_ns=4216000 cache_outcome="miss"
+4.216000 ms | cpu            | pid=0 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+11.216000 ms | cpu            | pid=0 phase="prepare" duration_ns=7000000 remaining_ns=7000000 quantum_left=13000000
+18.216000 ms | syscall_start  | pid=0 operation=1 kind="write" sector=3999500 offset=3 length=3
+18.216000 ms | cpu            | pid=0 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=6000000
+18.366000 ms | cache          | pid=0 operation=1 sector=3999500 action="read" slot=3
+18.366000 ms | enqueue        | request=3 kind="read" sector=3999500 slot=3 queued=2
+18.366000 ms | block          | pid=0 reason="io" sector=3999500
+18.366000 ms | dispatch       | pid=3 phase="access" quantum_left=20000000
+18.366000 ms | cache          | pid=3 operation=0 sector=1900002 action="ready" slot=0
+18.366000 ms | access         | pid=3 operation=0 kind="read" sector=1900002 offset=4 data="000000" segments=[[1900002],[],[]] frequencies={"1900002":1}
+18.366000 ms | syscall_end    | pid=3 operation=0 latency_ns=17916000 cache_outcome="pending"
+18.366000 ms | cpu            | pid=3 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+25.366000 ms | syscall_start  | pid=3 operation=1 kind="read" sector=2250000 offset=0 length=2
+25.366000 ms | cpu            | pid=3 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=13000000
+25.516000 ms | cache          | pid=3 operation=1 sector=2250000 action="read" slot=4
+25.516000 ms | enqueue        | request=4 kind="read" sector=2250000 slot=4 queued=3
+25.516000 ms | block          | pid=3 reason="io" sector=2250000
+25.516000 ms | idle           | duration_ns=92216000
+117.732000 ms | dma_end        | request=1 kind="read" sector=4900000
+117.732000 ms | irq_start      | request=1 pid=null phase=null remaining_ns=null quantum_left=null
+117.782000 ms | wake           | pid=1 reason="io"
+117.782000 ms | irq_end        | request=1 pid=null quantum_left=null
+117.782000 ms | dma_start      | request=2 kind="read" sector=5000 slot=2 head_from=9800 head_to=10 route="first_edge" seek_ns=15000000 duration_ns=19016000 finish_ns=136798000
+117.782000 ms | dispatch       | pid=1 phase="access" quantum_left=20000000
+117.782000 ms | cache          | pid=1 operation=0 sector=4900000 action="ready" slot=1
+117.782000 ms | access         | pid=1 operation=0 kind="read" sector=4900000 offset=0 data="0000" segments=[[4900000,1900002],[],[]] frequencies={"4900000":1,"1900002":1}
+117.782000 ms | syscall_end    | pid=1 operation=0 latency_ns=117632000 cache_outcome="miss"
+117.782000 ms | cpu            | pid=1 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+124.782000 ms | syscall_start  | pid=1 operation=1 kind="read" sector=1900002 offset=0 length=2
+124.782000 ms | cpu            | pid=1 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=13000000
+124.932000 ms | cache          | pid=1 operation=1 sector=1900002 action="ready" slot=0
+124.932000 ms | access         | pid=1 operation=1 kind="read" sector=1900002 offset=0 data="0000" segments=[[1900002,4900000],[],[]] frequencies={"1900002":1,"4900000":1}
+124.932000 ms | syscall_end    | pid=1 operation=1 latency_ns=150000 cache_outcome="hit"
+124.932000 ms | cpu            | pid=1 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=12850000
+131.932000 ms | cpu            | pid=1 phase="prepare" duration_ns=4866000 remaining_ns=7000000 quantum_left=5850000
+136.798000 ms | dma_end        | request=2 kind="read" sector=5000
+136.798000 ms | irq_start      | request=2 pid=1 phase="prepare" remaining_ns=2134000 quantum_left=984000
+136.848000 ms | wake           | pid=2 reason="io"
+136.848000 ms | irq_end        | request=2 pid=1 quantum_left=934000
+136.848000 ms | dma_start      | request=3 kind="read" sector=3999500 slot=3 head_from=10 head_to=7999 route="last_edge" seek_ns=1010000000 duration_ns=1014016000 finish_ns=1150864000
+136.848000 ms | cpu            | pid=1 phase="prepare" duration_ns=934000 remaining_ns=2134000 quantum_left=934000
+137.782000 ms | quantum_end    | pid=1 phase="prepare" quantum_left=0
+137.782000 ms | dispatch       | pid=2 phase="access" quantum_left=20000000
+137.782000 ms | cache          | pid=2 operation=0 sector=5000 action="ready" slot=2
+137.782000 ms | access         | pid=2 operation=0 kind="read" sector=5000 offset=1 data="000000" segments=[[5000,1900002],[4900000],[]] frequencies={"5000":1,"1900002":1,"4900000":1}
+137.782000 ms | syscall_end    | pid=2 operation=0 latency_ns=137482000 cache_outcome="miss"
+137.782000 ms | cpu            | pid=2 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+144.782000 ms | syscall_start  | pid=2 operation=1 kind="read" sector=4900000 offset=0 length=2
+144.782000 ms | cpu            | pid=2 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=13000000
+144.932000 ms | cache          | pid=2 operation=1 sector=4900000 action="ready" slot=1
+144.932000 ms | access         | pid=2 operation=1 kind="read" sector=4900000 offset=0 data="0000" segments=[[4900000,5000],[1900002],[]] frequencies={"4900000":2,"5000":1,"1900002":1}
+144.932000 ms | syscall_end    | pid=2 operation=1 latency_ns=150000 cache_outcome="hit"
+144.932000 ms | cpu            | pid=2 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=12850000
+151.932000 ms | syscall_start  | pid=2 operation=2 kind="read" sector=1200000 offset=0 length=1
+151.932000 ms | cpu            | pid=2 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=5850000
+152.082000 ms | cache          | pid=2 operation=2 sector=1200000 action="read" slot=5
+152.082000 ms | enqueue        | request=5 kind="read" sector=1200000 slot=5 queued=2
+152.082000 ms | block          | pid=2 reason="io" sector=1200000
+152.082000 ms | dispatch       | pid=1 phase="prepare" quantum_left=20000000
+152.082000 ms | cpu            | pid=1 phase="prepare" duration_ns=1200000 remaining_ns=1200000 quantum_left=20000000
+153.282000 ms | syscall_start  | pid=1 operation=2 kind="write" sector=250000 offset=0 length=2
+153.282000 ms | cpu            | pid=1 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=18800000
+153.432000 ms | cache          | pid=1 operation=2 sector=250000 action="read" slot=6
+153.432000 ms | enqueue        | request=6 kind="read" sector=250000 slot=6 queued=3
+153.432000 ms | block          | pid=1 reason="io" sector=250000
+153.432000 ms | idle           | duration_ns=997432000
+1150.864000 ms | dma_end        | request=3 kind="read" sector=3999500
+1150.864000 ms | irq_start      | request=3 pid=null phase=null remaining_ns=null quantum_left=null
+1150.914000 ms | wake           | pid=0 reason="io"
+1150.914000 ms | irq_end        | request=3 pid=null quantum_left=null
+1150.914000 ms | dma_start      | request=4 kind="read" sector=2250000 slot=4 head_from=7999 head_to=4500 route="direct" seek_ns=1749500000 duration_ns=1753516000 finish_ns=2904430000
+1150.914000 ms | dispatch       | pid=0 phase="access" quantum_left=20000000
+1150.914000 ms | cache          | pid=0 operation=1 sector=3999500 action="ready" slot=3
+1150.914000 ms | access         | pid=0 operation=1 kind="write" sector=3999500 offset=3 data="414243" segments=[[3999500,4900000],[5000,1900002],[]] frequencies={"3999500":1,"4900000":2,"5000":1,"1900002":1}
+1150.914000 ms | syscall_end    | pid=0 operation=1 latency_ns=1132698000 cache_outcome="miss"
+1150.914000 ms | syscall_start  | pid=0 operation=2 kind="read" sector=3999500 offset=1 length=6
+1150.914000 ms | cpu            | pid=0 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=20000000
+1151.064000 ms | cache          | pid=0 operation=2 sector=3999500 action="ready" slot=3
+1151.064000 ms | access         | pid=0 operation=2 kind="read" sector=3999500 offset=1 data="000041424300" segments=[[3999500,4900000],[5000,1900002],[]] frequencies={"3999500":1,"4900000":2,"5000":1,"1900002":1}
+1151.064000 ms | syscall_end    | pid=0 operation=2 latency_ns=150000 cache_outcome="hit"
+1151.064000 ms | cpu            | pid=0 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=19850000
+1158.064000 ms | syscall_start  | pid=0 operation=3 kind="read" sector=950000 offset=0 length=2
+1158.064000 ms | cpu            | pid=0 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=12850000
+1158.214000 ms | cache          | pid=0 operation=3 sector=950000 action="read" slot=7
+1158.214000 ms | enqueue        | request=7 kind="read" sector=950000 slot=7 queued=3
+1158.214000 ms | block          | pid=0 reason="io" sector=950000
+1158.214000 ms | idle           | duration_ns=1746216000
+2904.430000 ms | dma_end        | request=4 kind="read" sector=2250000
+2904.430000 ms | irq_start      | request=4 pid=null phase=null remaining_ns=null quantum_left=null
+2904.480000 ms | wake           | pid=3 reason="io"
+2904.480000 ms | irq_end        | request=4 pid=null quantum_left=null
+2904.480000 ms | dma_start      | request=5 kind="read" sector=1200000 slot=5 head_from=4500 head_to=2400 route="direct" seek_ns=1050000000 duration_ns=1054016000 finish_ns=3958496000
+2904.480000 ms | dispatch       | pid=3 phase="access" quantum_left=20000000
+2904.480000 ms | cache          | pid=3 operation=1 sector=2250000 action="ready" slot=4
+2904.480000 ms | access         | pid=3 operation=1 kind="read" sector=2250000 offset=0 data="0000" segments=[[2250000,3999500],[4900000,5000,1900002],[]] frequencies={"2250000":1,"3999500":1,"4900000":2,"5000":1,"1900002":1}
+2904.480000 ms | syscall_end    | pid=3 operation=1 latency_ns=2879114000 cache_outcome="miss"
+2904.480000 ms | cpu            | pid=3 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+2911.480000 ms | syscall_start  | pid=3 operation=2 kind="read" sector=4999990 offset=0 length=2
+2911.480000 ms | cpu            | pid=3 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=13000000
+2911.630000 ms | cache          | pid=3 operation=2 sector=4999990 action="read" slot=8
+2911.630000 ms | enqueue        | request=8 kind="read" sector=4999990 slot=8 queued=3
+2911.630000 ms | block          | pid=3 reason="io" sector=4999990
+2911.630000 ms | idle           | duration_ns=1046866000
+3958.496000 ms | dma_end        | request=5 kind="read" sector=1200000
+3958.496000 ms | irq_start      | request=5 pid=null phase=null remaining_ns=null quantum_left=null
+3958.546000 ms | wake           | pid=2 reason="io"
+3958.546000 ms | irq_end        | request=5 pid=null quantum_left=null
+3958.546000 ms | dma_start      | request=6 kind="read" sector=250000 slot=6 head_from=2400 head_to=500 route="first_edge" seek_ns=260000000 duration_ns=264016000 finish_ns=4222562000
+3958.546000 ms | dispatch       | pid=2 phase="access" quantum_left=20000000
+3958.546000 ms | cache          | pid=2 operation=2 sector=1200000 action="ready" slot=5
+3958.546000 ms | access         | pid=2 operation=2 kind="read" sector=1200000 offset=0 data="00" segments=[[1200000,2250000],[3999500,4900000,5000],[1900002]] frequencies={"1200000":1,"2250000":1,"3999500":1,"4900000":2,"5000":1,"1900002":1}
+3958.546000 ms | syscall_end    | pid=2 operation=2 latency_ns=3806614000 cache_outcome="miss"
+3958.546000 ms | cpu            | pid=2 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+3965.546000 ms | syscall_start  | pid=2 operation=3 kind="read" sector=1900002 offset=0 length=4
+3965.546000 ms | cpu            | pid=2 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=13000000
+3965.696000 ms | cache          | pid=2 operation=3 sector=1900002 action="ready" slot=0
+3965.696000 ms | access         | pid=2 operation=3 kind="read" sector=1900002 offset=0 data="00000000" segments=[[1900002,1200000],[2250000,3999500,4900000],[5000]] frequencies={"1900002":2,"1200000":1,"2250000":1,"3999500":1,"4900000":2,"5000":1}
+3965.696000 ms | syscall_end    | pid=2 operation=3 latency_ns=150000 cache_outcome="hit"
+3965.696000 ms | cpu            | pid=2 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=12850000
+3972.696000 ms | process_end    | pid=2
+3972.696000 ms | idle           | duration_ns=249866000
+4222.562000 ms | dma_end        | request=6 kind="read" sector=250000
+4222.562000 ms | irq_start      | request=6 pid=null phase=null remaining_ns=null quantum_left=null
+4222.612000 ms | wake           | pid=1 reason="io"
+4222.612000 ms | irq_end        | request=6 pid=null quantum_left=null
+4222.612000 ms | dma_start      | request=7 kind="read" sector=950000 slot=7 head_from=500 head_to=1900 route="direct" seek_ns=700000000 duration_ns=704016000 finish_ns=4926628000
+4222.612000 ms | dispatch       | pid=1 phase="access" quantum_left=20000000
+4222.612000 ms | cache          | pid=1 operation=2 sector=250000 action="ready" slot=6
+4222.612000 ms | access         | pid=1 operation=2 kind="write" sector=250000 offset=0 data="5a39" segments=[[250000,1900002],[1200000,2250000,3999500],[4900000,5000]] frequencies={"250000":1,"1900002":2,"1200000":1,"2250000":1,"3999500":1,"4900000":2,"5000":1}
+4222.612000 ms | syscall_end    | pid=1 operation=2 latency_ns=4069330000 cache_outcome="miss"
+4222.612000 ms | syscall_start  | pid=1 operation=3 kind="read" sector=250000 offset=0 length=4
+4222.612000 ms | cpu            | pid=1 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=20000000
+4222.762000 ms | cache          | pid=1 operation=3 sector=250000 action="ready" slot=6
+4222.762000 ms | access         | pid=1 operation=3 kind="read" sector=250000 offset=0 data="5a390000" segments=[[250000,1900002],[1200000,2250000,3999500],[4900000,5000]] frequencies={"250000":1,"1900002":2,"1200000":1,"2250000":1,"3999500":1,"4900000":2,"5000":1}
+4222.762000 ms | syscall_end    | pid=1 operation=3 latency_ns=150000 cache_outcome="hit"
+4222.762000 ms | cpu            | pid=1 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=19850000
+4229.762000 ms | process_end    | pid=1
+4229.762000 ms | idle           | duration_ns=696866000
+4926.628000 ms | dma_end        | request=7 kind="read" sector=950000
+4926.628000 ms | irq_start      | request=7 pid=null phase=null remaining_ns=null quantum_left=null
+4926.678000 ms | wake           | pid=0 reason="io"
+4926.678000 ms | irq_end        | request=7 pid=null quantum_left=null
+4926.678000 ms | dma_start      | request=8 kind="read" sector=4999990 slot=8 head_from=1900 head_to=9999 route="last_edge" seek_ns=10000000 duration_ns=14016000 finish_ns=4940694000
+4926.678000 ms | dispatch       | pid=0 phase="access" quantum_left=20000000
+4926.678000 ms | cache          | pid=0 operation=3 sector=950000 action="ready" slot=7
+4926.678000 ms | access         | pid=0 operation=3 kind="read" sector=950000 offset=0 data="0000" segments=[[950000,250000],[1900002,1200000,2250000],[3999500,4900000,5000]] frequencies={"950000":1,"250000":1,"1900002":2,"1200000":1,"2250000":1,"3999500":1,"4900000":2,"5000":1}
+4926.678000 ms | syscall_end    | pid=0 operation=3 latency_ns=3768614000 cache_outcome="miss"
+4926.678000 ms | cpu            | pid=0 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+4933.678000 ms | process_end    | pid=0
+4933.678000 ms | idle           | duration_ns=7016000
+4940.694000 ms | dma_end        | request=8 kind="read" sector=4999990
+4940.694000 ms | irq_start      | request=8 pid=null phase=null remaining_ns=null quantum_left=null
+4940.744000 ms | wake           | pid=3 reason="io"
+4940.744000 ms | irq_end        | request=8 pid=null quantum_left=null
+4940.744000 ms | dispatch       | pid=3 phase="access" quantum_left=20000000
+4940.744000 ms | cache          | pid=3 operation=2 sector=4999990 action="ready" slot=8
+4940.744000 ms | access         | pid=3 operation=2 kind="read" sector=4999990 offset=0 data="0000" segments=[[4999990,950000],[250000,1900002,1200000],[2250000,3999500,4900000,5000]] frequencies={"4999990":1,"950000":1,"250000":1,"1900002":2,"1200000":1,"2250000":1,"3999500":1,"4900000":2,"5000":1}
+4940.744000 ms | syscall_end    | pid=3 operation=2 latency_ns=2029264000 cache_outcome="miss"
+4940.744000 ms | cpu            | pid=3 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+4947.744000 ms | syscall_start  | pid=3 operation=3 kind="read" sector=3000000 offset=0 length=2
+4947.744000 ms | cpu            | pid=3 phase="syscall" duration_ns=150000 remaining_ns=150000 quantum_left=13000000
+4947.894000 ms | cache          | pid=3 operation=3 sector=3000000 action="read" slot=9
+4947.894000 ms | enqueue        | request=9 kind="read" sector=3000000 slot=9 queued=1
+4947.894000 ms | block          | pid=3 reason="io" sector=3000000
+4947.894000 ms | dma_start      | request=9 kind="read" sector=3000000 slot=9 head_from=9999 head_to=6000 route="direct" seek_ns=1999500000 duration_ns=2003516000 finish_ns=6951410000
+4947.894000 ms | idle           | duration_ns=2003516000
+6951.410000 ms | dma_end        | request=9 kind="read" sector=3000000
+6951.410000 ms | irq_start      | request=9 pid=null phase=null remaining_ns=null quantum_left=null
+6951.460000 ms | wake           | pid=3 reason="io"
+6951.460000 ms | irq_end        | request=9 pid=null quantum_left=null
+6951.460000 ms | dispatch       | pid=3 phase="access" quantum_left=20000000
+6951.460000 ms | cache          | pid=3 operation=3 sector=3000000 action="ready" slot=9
+6951.460000 ms | access         | pid=3 operation=3 kind="read" sector=3000000 offset=0 data="0000" segments=[[3000000,4999990],[950000,250000,1900002],[1200000,2250000,3999500,4900000,5000]] frequencies={"3000000":1,"4999990":1,"950000":1,"250000":1,"1900002":2,"1200000":1,"2250000":1,"3999500":1,"4900000":2,"5000":1}
+6951.460000 ms | syscall_end    | pid=3 operation=3 latency_ns=2003716000 cache_outcome="miss"
+6951.460000 ms | cpu            | pid=3 phase="process" duration_ns=7000000 remaining_ns=7000000 quantum_left=20000000
+6958.460000 ms | process_end    | pid=3
+6958.460000 ms | flush_start    | 
+6958.460000 ms | enqueue        | request=10 kind="write" sector=3999500 slot=3 queued=1
+6958.460000 ms | enqueue        | request=11 kind="write" sector=250000 slot=6 queued=2
+6958.460000 ms | dma_start      | request=10 kind="write" sector=3999500 slot=3 head_from=6000 head_to=7999 route="direct" seek_ns=999500000 duration_ns=1003516000 finish_ns=7961976000
+6958.460000 ms | idle           | duration_ns=1003516000
+7961.976000 ms | dma_end        | request=10 kind="write" sector=3999500
+7961.976000 ms | irq_start      | request=10 pid=null phase=null remaining_ns=null quantum_left=null
+7962.026000 ms | irq_end        | request=10 pid=null quantum_left=null
+7962.026000 ms | dma_start      | request=11 kind="write" sector=250000 slot=6 head_from=7999 head_to=500 route="first_edge" seek_ns=260000000 duration_ns=264016000 finish_ns=8226042000
+7962.026000 ms | idle           | duration_ns=264016000
+8226.042000 ms | dma_end        | request=11 kind="write" sector=250000
+8226.042000 ms | irq_start      | request=11 pid=null phase=null remaining_ns=null quantum_left=null
+8226.092000 ms | irq_end        | request=11 pid=null quantum_left=null
+8226.092000 ms | end            | 
