@@ -122,6 +122,8 @@ class LFUCache:
             return None
         return min(candidates, key=lambda i: (self._buffers[i].frequency,
                                                self._buffers[i].last_use))
+    def has_available_slot(self) -> bool:
+        return self._available_slot() is not None
 
     def _start_read(self, slot: int, sector: int,
                     owners: set[int], load_owner: int) -> CacheAction:

@@ -96,6 +96,32 @@ class KernelTests(unittest.TestCase):
                 self.assertEqual(r['cache_pending'], 3)
                 self.assertGreater(r['buffer_waits'], 0)
 
+    def test_space_waiters_wake_when_read_opens_right_segment(self):
+        cfg = replace(self.config, buffers=3, quantum_ns=3,
+                      process_ns=40)
+
+        programs = [[read(i)] for i in range(4)]
+        k, _ = self.run_model(programs, config=cfg)
+
+        loaded = next(
+            i for i, e in enumerate(k.events)
+            if e['event'] == 'cache_loaded' and e['sector'] == 2
+        )
+
+        self.assertEqual(k.events[loaded]['segments'][2], (0,))
+
+        irq_end = next(
+            i for i in range(loaded + 1, len(k.events))
+            if k.events[i]['event'] == 'irq_end'
+        )
+
+        self.assertTrue(any(
+            e['event'] == 'wake'
+            and e['pid'] == 3
+            and e['reason'] == 'space'
+            for e in k.events[loaded + 1:irq_end]
+        ))
+
     def test_dirty_eviction_reloads_modified_sector(self):
         programs = [[write(0, b'AB', 2), read(1), read(2), read(3), read(4), read(0, 1, 4)]]
         k, r = self.run_model(programs, initial={0: b'12345678'})

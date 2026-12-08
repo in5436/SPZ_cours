@@ -1,0 +1,26 @@
+
+{
+  "disk": {
+    "tracks": 12,
+    "sectors_per_track": 4,
+    "sector_size": 8
+  },
+  "system": {
+    "buffers": 4,
+    "left_limit": 1,
+    "middle_limit": 1
+  },
+  "initial_sectors": {
+    "0": "3132333435363738"
+  },
+  "processes": [
+    [
+      {"kind": "write", "sector": 0, "offset": 2, "length": 2, "data": "4142"},
+      {"kind": "read", "sector": 1, "offset": 0, "length": 1},
+      {"kind": "read", "sector": 2, "offset": 0, "length": 1},
+      {"kind": "read", "sector": 3, "offset": 0, "length": 1},
+      {"kind": "read", "sector": 4, "offset": 0, "length": 1},
+      {"kind": "read", "sector": 0, "offset": 1, "length": 4}
+    ]
+  ]
+}

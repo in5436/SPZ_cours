@@ -128,6 +128,8 @@ class Kernel:
                       frequencies=self.cache.frequencies())
             for pid in owners:
                 self._wake(self.processes[pid])
+            if self.waiting and self.cache.has_available_slot():
+                self._wake_space_waiters()
         else:
             action = self.cache.complete_write(slot)
             if action is not None:

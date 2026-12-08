@@ -1,0 +1,59 @@
+{
+  "algorithm": "FIFO",
+  "elapsed_ns": 86250000,
+  "user_ns": 42000000,
+  "syscall_ns": 900000,
+  "irq_ns": 350000,
+  "idle_ns": 43000000,
+  "dma_ns": 43000000,
+  "seek_ns": 1000000,
+  "disk_reads": 6,
+  "disk_writes": 1,
+  "cache_hits": 0,
+  "cache_misses": 6,
+  "cache_pending": 0,
+  "buffer_waits": 0,
+  "dispatches": 7,
+  "operations": 6,
+  "syscall_latency_ns": 44250000,
+  "reads": [
+    {
+      "pid": 0,
+      "operation": 1,
+      "sector": 1,
+      "offset": 0,
+      "data": "00"
+    },
+    {
+      "pid": 0,
+      "operation": 2,
+      "sector": 2,
+      "offset": 0,
+      "data": "00"
+    },
+    {
+      "pid": 0,
+      "operation": 3,
+      "sector": 3,
+      "offset": 0,
+      "data": "00"
+    },
+    {
+      "pid": 0,
+      "operation": 4,
+      "sector": 4,
+      "offset": 0,
+      "data": "00"
+    },
+    {
+      "pid": 0,
+      "operation": 5,
+      "sector": 0,
+      "offset": 1,
+      "data": "32414235"
+    }
+  ],
+  "disk": {
+    "0": "3132414235363738"
+  }
+}
