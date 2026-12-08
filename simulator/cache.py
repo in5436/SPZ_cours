@@ -21,6 +21,7 @@ class Buffer:
     frequency: int = 0
     last_use: int = 0
     owners: set[int] = field(default_factory=set)
+    load_owner: int | None = None
 
 
 class LFUCache:
@@ -45,6 +46,51 @@ class LFUCache:
     def frequencies(self) -> dict[int, int]:
         return {self._buffers[i].sector: self._buffers[i].frequency
                 for group in self._segments for i in group}
+
+    def check_invariants(self) -> None:
+        left, middle, right = self._segments
+        members = left + middle + right
+
+        if len(left) > self.left_limit or len(middle) > self.middle_limit:
+            raise RuntimeError('Cache segment limit exceeded')
+
+        if len(members) != len(set(members)):
+            raise RuntimeError('Buffer belongs to multiple segments')
+
+        resident = {
+            i for i, buffer in enumerate(self._buffers)
+            if buffer.state in ('ready', 'flushing')
+        }
+
+        if set(members) != resident:
+            raise RuntimeError('Invalid cache segment membership')
+
+        addresses = []
+
+        for buffer in self._buffers:
+            if buffer.sector is not None:
+                addresses.append(buffer.sector)
+
+            if buffer.target is not None:
+                addresses.append(buffer.target)
+
+            if buffer.state in ('ready', 'flushing'):
+                if buffer.frequency < 1:
+                    raise RuntimeError('Invalid cache frequency')
+
+                if len(buffer.data) != self.geometry.sector_size:
+                    raise RuntimeError('Invalid buffer data size')
+
+            if buffer.load_owner is not None:
+                if buffer.load_owner not in buffer.owners:
+                    raise RuntimeError('Missing load owner reservation')
+
+            if buffer.state in ('reading', 'evicting'):
+                if buffer.load_owner is None:
+                    raise RuntimeError('Missing load owner')
+
+        if len(addresses) != len(set(addresses)):
+            raise RuntimeError('Duplicate sector reservation')
 
     def _touch(self, slot: int) -> None:
         buffer = self._buffers[slot]
@@ -77,8 +123,14 @@ class LFUCache:
         return min(candidates, key=lambda i: (self._buffers[i].frequency,
                                                self._buffers[i].last_use))
 
-    def _start_read(self, slot: int, sector: int, owners: set[int]) -> CacheAction:
-        self._buffers[slot] = Buffer(sector=sector, state='reading', owners=owners)
+    def _start_read(self, slot: int, sector: int,
+                    owners: set[int], load_owner: int) -> CacheAction:
+        self._buffers[slot] = Buffer(
+            sector=sector,
+            state='reading',
+            owners=owners,
+            load_owner=load_owner
+        )
         return CacheAction('read', slot, sector)
 
     def acquire(self, pid: int, sector: int) -> CacheAction:
@@ -109,8 +161,9 @@ class LFUCache:
             buffer.target = sector
             buffer.state = 'evicting'
             buffer.owners = {pid}
+            buffer.load_owner = pid
             return CacheAction('writeback', slot, buffer.sector)
-        return self._start_read(slot, sector, {pid})
+        return self._start_read(slot, sector, {pid}, pid)
 
     def complete_read(self, slot: int, data: bytes) -> tuple[int, ...]:
         buffer = self._buffers[slot]
@@ -120,6 +173,7 @@ class LFUCache:
             raise ValueError('Invalid sector size')
         buffer.data = bytearray(data)
         buffer.state = 'ready'
+        self._touch(slot)
         return tuple(sorted(buffer.owners))
 
     def write_data(self, slot: int) -> bytes:
@@ -131,7 +185,9 @@ class LFUCache:
     def complete_write(self, slot: int) -> CacheAction | None:
         buffer = self._buffers[slot]
         if buffer.state == 'evicting':
-            return self._start_read(slot, buffer.target, buffer.owners)
+            return self._start_read(
+                slot, buffer.target, buffer.owners, buffer.load_owner
+            )
         if buffer.state == 'flushing':
             buffer.state = 'ready'
             buffer.dirty = False
@@ -148,11 +204,19 @@ class LFUCache:
             raise ValueError('Invalid partial-sector range')
         return buffer
 
+    def _finish_access(self, slot: int, pid: int) -> None:
+        buffer = self._buffers[slot]
+        if buffer.load_owner == pid:
+            buffer.load_owner = None
+        else:
+            self._touch(slot)
+
+        buffer.owners.remove(pid)
+
     def read(self, slot: int, pid: int, offset: int, length: int) -> bytes:
         buffer = self._access(slot, pid, offset, length)
         result = bytes(buffer.data[offset:offset + length])
-        self._touch(slot)
-        buffer.owners.remove(pid)
+        self._finish_access(slot, pid)
         return result
 
     def write(self, slot: int, pid: int, offset: int, data: bytes) -> None:
@@ -161,8 +225,7 @@ class LFUCache:
         buffer = self._access(slot, pid, offset, len(data))
         buffer.data[offset:offset + len(data)] = data
         buffer.dirty = True
-        self._touch(slot)
-        buffer.owners.remove(pid)
+        self._finish_access(slot, pid)
 
     def flush_one(self) -> CacheAction | None:
         for slot, buffer in enumerate(self._buffers):

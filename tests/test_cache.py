@@ -119,6 +119,82 @@ class CacheTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.cache.read(a.slot, 0, 0, 1)
 
+    def test_loaded_buffer_enters_left_segment(self):
+        action = self.cache.acquire(0, 6)
+
+        self.assertEqual(self.cache.segments(), ((), (), ()))
+
+        self.cache.complete_read(action.slot, b'abcdefgh')
+
+        self.assertEqual(self.cache.segments(), ((6,), (), ()))
+        self.assertEqual(self.cache.frequencies()[6], 1)
+
+        self.cache.check_invariants()
+
+        self.assertEqual(
+            self.cache.read(action.slot, 0, 0, 2), b'ab'
+        )
+        self.assertEqual(self.cache.frequencies()[6], 1)
+
+        self.cache.check_invariants()
+
+    def test_delayed_first_access_does_not_increase_frequency(self):
+        first = self.cache.acquire(0, 6)
+        self.cache.complete_read(first.slot, bytes(8))
+
+        second = self.cache.acquire(1, 9)
+        self.cache.complete_read(second.slot, bytes(8))
+
+        self.assertEqual(self.cache.segments(), ((9,), (6,), ()))
+
+        self.cache.read(first.slot, 0, 0, 1)
+
+        self.assertEqual(self.cache.frequencies()[6], 1)
+        self.assertEqual(self.cache.segments(), ((9,), (6,), ()))
+
+        hit = self.cache.acquire(2, 6)
+        self.assertEqual(hit.kind, 'ready')
+
+        self.cache.read(hit.slot, 2, 0, 1)
+
+        self.assertEqual(self.cache.frequencies()[6], 2)
+        self.assertEqual(self.cache.segments(), ((6,), (9,), ()))
+
+        self.cache.read(second.slot, 1, 0, 1)
+        self.cache.check_invariants()
+
+    def test_completed_reads_allow_cache_replacement(self):
+        self.access(6)
+        self.access(9)
+
+        first = self.cache.acquire(3, 12)
+        second = self.cache.acquire(4, 15)
+
+        self.cache.complete_read(first.slot, bytes(8))
+        self.cache.complete_read(second.slot, bytes(8))
+
+        self.assertEqual(
+            self.cache.segments(), ((15,), (12,), (9, 6))
+        )
+
+        self.cache.check_invariants()
+
+        replacement = self.cache.acquire(7, 18)
+
+        self.assertEqual(replacement.kind, 'read')
+        self.assertNotIn(6, self.cache.frequencies())
+        self.assertIn(12, self.cache.frequencies())
+        self.assertIn(15, self.cache.frequencies())
+
+        self.cache.complete_read(replacement.slot, bytes(8))
+        self.cache.check_invariants()
+
+        self.cache.read(first.slot, 3, 0, 1)
+        self.cache.read(second.slot, 4, 0, 1)
+        self.cache.read(replacement.slot, 7, 0, 1)
+
+        self.cache.check_invariants()
+
 
 if __name__ == '__main__':
     unittest.main()

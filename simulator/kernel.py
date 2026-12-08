@@ -234,6 +234,8 @@ class Kernel:
         self._ran = True
         self._log('start', algorithm=self.algorithm, processes=len(self.processes))
         while True:
+            self.cache.check_invariants()
+
             if self.active is not None and self.active.finish_ns == self.now:
                 self._interrupt()
                 continue
