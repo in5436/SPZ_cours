@@ -122,7 +122,11 @@ class Kernel:
         if owner is not None:
             owner.quantum_left -= self.config.irq_ns
         if request.kind == 'read':
-            for pid in self.cache.complete_read(slot, data):
+            owners = self.cache.complete_read(slot, data)
+            self._log('cache_loaded', sector=request.sector, slot=slot,
+                      owners=owners, segments=self.cache.segments(),
+                      frequencies=self.cache.frequencies())
+            for pid in owners:
                 self._wake(self.processes[pid])
         else:
             action = self.cache.complete_write(slot)
@@ -167,9 +171,18 @@ class Kernel:
 
     def _access(self, p: Process) -> None:
         op = p.operation
+        previous_frequencies = self.cache.frequencies()
         action = self.cache.acquire(p.pid, op.sector)
         self._log('cache', pid=p.pid, operation=p.index, sector=op.sector,
                   action=action.kind, slot=action.slot)
+
+        if action.kind in ('read', 'writeback'):
+            removed = previous_frequencies.keys() - self.cache.frequencies().keys()
+            for sector in removed:
+                self._log('cache_evict', sector=sector,
+                          frequency=previous_frequencies[sector],
+                          dirty=action.kind == 'writeback',
+                          target=op.sector, slot=action.slot)
         if action.kind == 'ready':
             if p.cache_outcome is None:
                 self.stats['cache_hits'] += 1

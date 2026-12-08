@@ -104,6 +104,25 @@ class KernelTests(unittest.TestCase):
         commands = [(e['kind'], e['sector']) for e in k.events if e['event'] == 'dma_start']
         self.assertEqual(commands, [('read', 0), ('read', 1), ('read', 2), ('read', 3), ('write', 0), ('read', 4), ('read', 0)])
 
+        evictions = [
+            (e['sector'], e['dirty'])
+            for e in k.events if e['event'] == 'cache_evict'
+        ]
+        self.assertEqual(evictions, [(0, True), (1, False)])
+
+        loaded = [
+            e for e in k.events if e['event'] == 'cache_loaded'
+        ]
+        self.assertEqual(len(loaded), r['disk_reads'])
+
+        for event in loaded:
+            self.assertEqual(
+                event['segments'][0][0], event['sector']
+            )
+            self.assertEqual(
+                event['frequencies'][event['sector']], 1
+            )
+
     def test_no_dma_before_irq_finishes(self):
         k, r = self.run_model([[read(i * 4)] for i in range(6)])
         starts = [e for e in k.events if e['event'] == 'dma_start']

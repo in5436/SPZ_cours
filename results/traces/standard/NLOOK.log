@@ -26,6 +26,7 @@
 0.600000 ms | idle           | duration_ns=3566000
 4.166000 ms | dma_end        | request=0 kind="read" sector=1900002
 4.166000 ms | irq_start      | request=0 pid=null phase=null remaining_ns=null quantum_left=null
+4.216000 ms | cache_loaded   | sector=1900002 slot=0 owners=[0,3] segments=[[1900002],[],[]] frequencies={"1900002":1}
 4.216000 ms | wake           | pid=0 reason="io"
 4.216000 ms | wake           | pid=3 reason="io"
 4.216000 ms | irq_end        | request=0 pid=null quantum_left=null
@@ -54,6 +55,7 @@
 25.516000 ms | idle           | duration_ns=92216000
 117.732000 ms | dma_end        | request=1 kind="read" sector=4900000
 117.732000 ms | irq_start      | request=1 pid=null phase=null remaining_ns=null quantum_left=null
+117.782000 ms | cache_loaded   | sector=4900000 slot=1 owners=[1] segments=[[4900000,1900002],[],[]] frequencies={"4900000":1,"1900002":1}
 117.782000 ms | wake           | pid=1 reason="io"
 117.782000 ms | irq_end        | request=1 pid=null quantum_left=null
 117.782000 ms | dma_start      | request=2 kind="read" sector=5000 slot=2 head_from=9800 head_to=10 route="first_edge" seek_ns=15000000 duration_ns=19016000 finish_ns=136798000
@@ -71,6 +73,7 @@
 131.932000 ms | cpu            | pid=1 phase="prepare" duration_ns=4866000 remaining_ns=7000000 quantum_left=5850000
 136.798000 ms | dma_end        | request=2 kind="read" sector=5000
 136.798000 ms | irq_start      | request=2 pid=1 phase="prepare" remaining_ns=2134000 quantum_left=984000
+136.848000 ms | cache_loaded   | sector=5000 slot=2 owners=[2] segments=[[5000,1900002],[4900000],[]] frequencies={"5000":1,"1900002":1,"4900000":1}
 136.848000 ms | wake           | pid=2 reason="io"
 136.848000 ms | irq_end        | request=2 pid=1 quantum_left=934000
 136.848000 ms | dma_start      | request=4 kind="read" sector=2250000 slot=4 head_from=10 head_to=4500 route="direct" seek_ns=2245000000 duration_ns=2249016000 finish_ns=2385864000
@@ -102,6 +105,7 @@
 153.432000 ms | idle           | duration_ns=2232432000
 2385.864000 ms | dma_end        | request=4 kind="read" sector=2250000
 2385.864000 ms | irq_start      | request=4 pid=null phase=null remaining_ns=null quantum_left=null
+2385.914000 ms | cache_loaded   | sector=2250000 slot=4 owners=[3] segments=[[2250000,4900000],[5000,1900002],[]] frequencies={"2250000":1,"4900000":2,"5000":1,"1900002":1}
 2385.914000 ms | wake           | pid=3 reason="io"
 2385.914000 ms | irq_end        | request=4 pid=null quantum_left=null
 2385.914000 ms | dma_start      | request=3 kind="read" sector=3999500 slot=3 head_from=4500 head_to=7999 route="last_edge" seek_ns=1010000000 duration_ns=1014016000 finish_ns=3399930000
@@ -118,6 +122,7 @@
 2393.064000 ms | idle           | duration_ns=1006866000
 3399.930000 ms | dma_end        | request=3 kind="read" sector=3999500
 3399.930000 ms | irq_start      | request=3 pid=null phase=null remaining_ns=null quantum_left=null
+3399.980000 ms | cache_loaded   | sector=3999500 slot=3 owners=[0] segments=[[3999500,2250000],[4900000,5000,1900002],[]] frequencies={"3999500":1,"2250000":1,"4900000":2,"5000":1,"1900002":1}
 3399.980000 ms | wake           | pid=0 reason="io"
 3399.980000 ms | irq_end        | request=3 pid=null quantum_left=null
 3399.980000 ms | dma_start      | request=7 kind="read" sector=4999990 slot=7 head_from=7999 head_to=9999 route="last_edge" seek_ns=10000000 duration_ns=14016000 finish_ns=3413996000
@@ -139,6 +144,7 @@
 3407.280000 ms | idle           | duration_ns=6716000
 3413.996000 ms | dma_end        | request=7 kind="read" sector=4999990
 3413.996000 ms | irq_start      | request=7 pid=null phase=null remaining_ns=null quantum_left=null
+3414.046000 ms | cache_loaded   | sector=4999990 slot=7 owners=[3] segments=[[4999990,3999500],[2250000,4900000,5000],[1900002]] frequencies={"4999990":1,"3999500":1,"2250000":1,"4900000":2,"5000":1,"1900002":1}
 3414.046000 ms | wake           | pid=3 reason="io"
 3414.046000 ms | irq_end        | request=7 pid=null quantum_left=null
 3414.046000 ms | dma_start      | request=6 kind="read" sector=250000 slot=6 head_from=9999 head_to=500 route="first_edge" seek_ns=260000000 duration_ns=264016000 finish_ns=3678062000
@@ -155,6 +161,7 @@
 3421.196000 ms | idle           | duration_ns=256866000
 3678.062000 ms | dma_end        | request=6 kind="read" sector=250000
 3678.062000 ms | irq_start      | request=6 pid=null phase=null remaining_ns=null quantum_left=null
+3678.112000 ms | cache_loaded   | sector=250000 slot=6 owners=[1] segments=[[250000,4999990],[3999500,2250000,4900000],[5000,1900002]] frequencies={"250000":1,"4999990":1,"3999500":1,"2250000":1,"4900000":2,"5000":1,"1900002":1}
 3678.112000 ms | wake           | pid=1 reason="io"
 3678.112000 ms | irq_end        | request=6 pid=null quantum_left=null
 3678.112000 ms | dma_start      | request=8 kind="read" sector=950000 slot=8 head_from=500 head_to=1900 route="direct" seek_ns=700000000 duration_ns=704016000 finish_ns=4382128000
@@ -172,6 +179,7 @@
 3685.262000 ms | idle           | duration_ns=696866000
 4382.128000 ms | dma_end        | request=8 kind="read" sector=950000
 4382.128000 ms | irq_start      | request=8 pid=null phase=null remaining_ns=null quantum_left=null
+4382.178000 ms | cache_loaded   | sector=950000 slot=8 owners=[0] segments=[[950000,250000],[4999990,3999500,2250000],[4900000,5000,1900002]] frequencies={"950000":1,"250000":1,"4999990":1,"3999500":1,"2250000":1,"4900000":2,"5000":1,"1900002":1}
 4382.178000 ms | wake           | pid=0 reason="io"
 4382.178000 ms | irq_end        | request=8 pid=null quantum_left=null
 4382.178000 ms | dma_start      | request=5 kind="read" sector=1200000 slot=5 head_from=1900 head_to=2400 route="direct" seek_ns=250000000 duration_ns=254016000 finish_ns=4636194000
@@ -184,6 +192,7 @@
 4389.178000 ms | idle           | duration_ns=247016000
 4636.194000 ms | dma_end        | request=5 kind="read" sector=1200000
 4636.194000 ms | irq_start      | request=5 pid=null phase=null remaining_ns=null quantum_left=null
+4636.244000 ms | cache_loaded   | sector=1200000 slot=5 owners=[2] segments=[[1200000,950000],[250000,4999990,3999500],[2250000,4900000,5000,1900002]] frequencies={"1200000":1,"950000":1,"250000":1,"4999990":1,"3999500":1,"2250000":1,"4900000":2,"5000":1,"1900002":1}
 4636.244000 ms | wake           | pid=2 reason="io"
 4636.244000 ms | irq_end        | request=5 pid=null quantum_left=null
 4636.244000 ms | dma_start      | request=9 kind="read" sector=3000000 slot=9 head_from=2400 head_to=6000 route="direct" seek_ns=1800000000 duration_ns=1804016000 finish_ns=6440260000
@@ -202,6 +211,7 @@
 4650.394000 ms | idle           | duration_ns=1789866000
 6440.260000 ms | dma_end        | request=9 kind="read" sector=3000000
 6440.260000 ms | irq_start      | request=9 pid=null phase=null remaining_ns=null quantum_left=null
+6440.310000 ms | cache_loaded   | sector=3000000 slot=9 owners=[3] segments=[[3000000,1900002],[1200000,950000,250000],[4999990,3999500,2250000,4900000,5000]] frequencies={"3000000":1,"1900002":2,"1200000":1,"950000":1,"250000":1,"4999990":1,"3999500":1,"2250000":1,"4900000":2,"5000":1}
 6440.310000 ms | wake           | pid=3 reason="io"
 6440.310000 ms | irq_end        | request=9 pid=null quantum_left=null
 6440.310000 ms | dispatch       | pid=3 phase="access" quantum_left=20000000
