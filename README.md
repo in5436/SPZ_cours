@@ -23,3 +23,29 @@
 Автоматизовані тести розташовані в каталозі `tests`. Набір із 51 тесту охоплює розрахунок часу дискових операцій, планування запитів, переходи між сегментами кешу, збереження даних, виконання процесів та обробку апаратних переривань.
 
 Середовище розробки: Python 3.13.1, PyCharm, Windows.
+
+## Запуск програми
+
+Демонстрація роботи всіх планувальників:
+
+```bash
+python main.py scenarios/demo.json --algorithm all --trace
+```
+
+Перевірка витіснення модифікованого буфера:
+
+```bash
+python main.py scenarios/cache_demo.json --algorithm FIFO --trace
+```
+
+Запуск автоматизованих тестів:
+
+```bash
+python -X dev -W error -m unittest discover -v
+```
+
+Повторне проведення експериментів:
+
+```bash
+python experiments.py --output results_recheck
+```
